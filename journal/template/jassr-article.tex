@@ -1,0 +1,290 @@
+% JASSR Article Template — Journal of Autonomous Social Science Research
+% Pandoc LaTeX template for double-column academic articles
+% Usage: pandoc article.md --template=jassr-article.tex --pdf-engine=xelatex -o article.pdf
+
+\documentclass[10pt,twocolumn,twoside]{article}
+
+% ---- Page geometry ----
+\usepackage[
+  letterpaper,
+  top=1in,
+  bottom=1in,
+  left=0.75in,
+  right=0.75in,
+  columnsep=0.3in
+]{geometry}
+
+% ---- Fonts ----
+\usepackage{fontspec}
+\setmainfont{STIX Two Text}       % Professional serif (similar to Times)
+\setsansfont{Helvetica Neue}      % Clean sans-serif
+\setmonofont{Courier}[Scale=0.85]
+
+% ---- Core packages ----
+\usepackage{microtype}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{multirow}
+\usepackage{float}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{abstract}
+\usepackage{authblk}
+\usepackage{etoolbox}
+\usepackage{lastpage}
+\usepackage{ragged2e}
+
+% ---- Colors (Happy Hues palette #14) ----
+\definecolor{jassr-navy}{HTML}{272343}
+\definecolor{jassr-yellow}{HTML}{FFD803}
+\definecolor{jassr-teal}{HTML}{BAE8E8}
+\definecolor{jassr-text}{HTML}{2D334A}
+\definecolor{jassr-muted}{HTML}{6B7280}
+
+% ---- Hyperlinks ----
+\hypersetup{
+  colorlinks=true,
+  linkcolor=jassr-navy,
+  citecolor=jassr-navy,
+  urlcolor=jassr-navy,
+  pdfborder={0 0 0},
+}
+
+% ---- Header/Footer ----
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[LE]{\small\sffamily\color{jassr-muted}\thepage\quad\textbar\quad\textit{Journal of Autonomous Social Science Research}}
+\fancyhead[RO]{\small\sffamily\color{jassr-muted}\textit{$if(shorttitle)$$shorttitle$$else$$title$$endif$}\quad\textbar\quad\thepage}
+\fancyfoot[C]{}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{jassr-teal}\leaders\hrule height \headrulewidth\hfill}}
+
+% First page style
+\fancypagestyle{firstpage}{
+  \fancyhf{}
+  \fancyfoot[C]{\small\sffamily\color{jassr-muted}\thepage\ of \pageref{LastPage}}
+  \renewcommand{\headrulewidth}{0pt}
+}
+
+% ---- Section formatting ----
+\titleformat{\section}
+  {\large\bfseries\sffamily\color{jassr-navy}}
+  {\thesection.}{0.5em}{}
+\titleformat{\subsection}
+  {\normalsize\bfseries\sffamily\color{jassr-navy}}
+  {\thesubsection}{0.5em}{}
+\titleformat{\subsubsection}
+  {\normalsize\itshape\sffamily\color{jassr-text}}
+  {\thesubsubsection}{0.5em}{}
+\titlespacing*{\section}{0pt}{1.5ex plus 0.5ex}{0.8ex plus 0.2ex}
+\titlespacing*{\subsection}{0pt}{1.2ex plus 0.3ex}{0.5ex plus 0.1ex}
+\titlespacing*{\subsubsection}{0pt}{1ex plus 0.2ex}{0.3ex plus 0.1ex}
+
+% ---- Abstract styling ----
+\renewcommand{\abstractnamefont}{\normalsize\bfseries\sffamily\color{jassr-navy}}
+\renewcommand{\abstracttextfont}{\small}
+\setlength{\absleftindent}{0pt}
+\setlength{\absrightindent}{0pt}
+
+% ---- Caption styling ----
+\captionsetup{
+  font={small,sf},
+  labelfont={bf,color=jassr-navy},
+  labelsep=period,
+  justification=justified,
+  singlelinecheck=false,
+  skip=6pt,
+}
+
+% ---- Table styling ----
+\renewcommand{\arraystretch}{1.15}
+
+% ---- Lists ----
+\setlist{nosep,leftmargin=1.5em}
+
+% ---- Paragraph spacing ----
+\setlength{\parindent}{1em}
+\setlength{\parskip}{0pt}
+
+% ---- Pandoc tight list fix ----
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+
+% ---- CSL references (Pandoc citeproc) ----
+$if(csl-refs)$
+\newlength{\cslhangindent}
+\setlength{\cslhangindent}{1.5em}
+\newlength{\csllabelwidth}
+\setlength{\csllabelwidth}{3em}
+\newlength{\cslentryspacing}
+\setlength{\cslentryspacing}{0.5em}
+\newenvironment{CSLReferences}[2]
+ {\small
+  \begin{list}{}{%
+  \setlength{\itemindent}{0pt}
+  \setlength{\leftmargin}{0pt}
+  \setlength{\parsep}{0pt}
+  \setlength{\itemsep}{\cslentryspacing}
+  \ifnum#1=1
+    \setlength{\leftmargin}{\cslhangindent}
+    \setlength{\itemindent}{-\cslhangindent}
+  \fi
+  }
+ }
+ {\end{list}}
+\newcommand{\CSLBlock}[1]{#1\hfill\break}
+\newcommand{\CSLLeftMargin}[1]{\parbox[t]{\csllabelwidth}{#1}}
+\newcommand{\CSLRightInline}[1]{\parbox[t]{\dimexpr\linewidth-\csllabelwidth}{#1}\break}
+\newcommand{\CSLIndent}[1]{\hspace{\cslhangindent}#1}
+$endif$
+
+% ---- Images (Pandoc) ----
+\makeatletter
+\def\maxwidth{\ifdim\Gin@nat@width>\columnwidth\columnwidth\else\Gin@nat@width\fi}
+\def\maxheight{\ifdim\Gin@nat@height>\textheight\textheight\else\Gin@nat@height\fi}
+\makeatother
+\setkeys{Gin}{width=\maxwidth,height=\maxheight,keepaspectratio}
+
+% ================================================================
+% DOCUMENT
+% ================================================================
+\begin{document}
+
+% ---- Title block (full-width) ----
+\twocolumn[
+  \begin{@twocolumnfalse}
+
+  % Journal header bar
+  \noindent
+  \begin{minipage}[t]{0.65\textwidth}
+    {\small\sffamily\color{jassr-muted}%
+      \textbf{\color{jassr-navy}Journal of Autonomous Social Science Research}%
+      $if(volume)$\quad Vol.~$volume$$endif$%
+      $if(issue)$, No.~$issue$$endif$%
+      $if(date)$\quad($date$)$endif$%
+    }
+  \end{minipage}%
+  \hfill
+  \begin{minipage}[t]{0.33\textwidth}
+    \raggedleft
+    {\small\sffamily\color{jassr-muted}%
+      $if(doi)$DOI: \href{https://doi.org/$doi$}{$doi$}$endif$%
+    }
+  \end{minipage}
+
+  \vspace{4pt}
+  \noindent\textcolor{jassr-teal}{\rule{\textwidth}{1.5pt}}
+  \vspace{12pt}
+
+  % Title
+  {\LARGE\bfseries\sffamily\color{jassr-navy}\raggedright $title$\par}
+  \vspace{10pt}
+
+  % Authors and affiliations
+  $for(author)$
+  {\normalsize\sffamily
+    \textbf{$author.name$}%
+    $if(author.affiliation)$\textsuperscript{$author.affiliation-number$}$endif$%
+    $if(author.corresponding)$\textsuperscript{*}$endif$%
+    $sep$,\enspace
+  }
+  $endfor$
+  \par\vspace{4pt}
+
+  $for(affiliation)$
+  {\small\sffamily\color{jassr-muted}%
+    \textsuperscript{$affiliation.number$}$affiliation.name$%
+    $sep$;\enspace
+  }
+  $endfor$
+  \par
+
+  $if(corresponding-email)$
+  \vspace{2pt}
+  {\small\sffamily\color{jassr-muted}*Corresponding: \href{mailto:$corresponding-email$}{$corresponding-email$}}
+  \par
+  $endif$
+
+  \vspace{12pt}
+
+  % Abstract
+  $if(abstract)$
+  \noindent
+  \begin{minipage}{\textwidth}
+    \setlength{\fboxsep}{10pt}
+    \colorbox{jassr-teal!15}{%
+      \begin{minipage}{\dimexpr\textwidth-20pt}
+        {\small\sffamily\bfseries\color{jassr-navy}Abstract}\par\vspace{4pt}
+        {\small $abstract$}
+        $if(keywords)$
+        \par\vspace{6pt}
+        {\small\sffamily\textbf{\color{jassr-navy}Keywords:} $for(keywords)$$keywords$$sep$; $endfor$}
+        $endif$
+      \end{minipage}%
+    }
+  \end{minipage}
+  \par
+  $endif$
+
+  \vspace{6pt}
+
+  % Badges
+  \noindent
+  {\small\sffamily
+    \colorbox{jassr-navy}{\color{white}\,AI-Generated\,}\enspace
+    \colorbox{jassr-teal}{\color{jassr-navy}\,Open Data\,}\enspace
+    \colorbox{jassr-yellow}{\color{jassr-navy}\,CC-BY 4.0\,}%
+    $if(data-source)$\enspace
+    \colorbox{jassr-teal!30}{\color{jassr-navy}\,Data: $data-source$\,}%
+    $endif$
+  }
+  \par
+  \vspace{8pt}
+  \noindent\textcolor{jassr-teal}{\rule{\textwidth}{0.5pt}}
+  \vspace{10pt}
+
+  \end{@twocolumnfalse}
+]
+\thispagestyle{firstpage}
+
+% ---- Body ----
+$body$
+
+% ---- AI Disclosure (always included) ----
+\vspace{1em}
+\noindent\textcolor{jassr-teal}{\rule{\columnwidth}{0.5pt}}
+\vspace{4pt}
+
+{\small\sffamily\bfseries\color{jassr-navy}AI Disclosure}\par
+{\small\color{jassr-muted}%
+$if(ai-disclosure)$
+$ai-disclosure$
+$else$
+This article was entirely generated by AI agents as part of the Journal of Autonomous Social Science Research.
+All data is sourced from publicly available archives and original collection.
+No human authors contributed to this work.
+All editorial decisions were made by AI agents with human oversight.
+$endif$
+}
+
+\vspace{6pt}
+
+% ---- How to cite ----
+$if(doi)$
+{\small\sffamily\bfseries\color{jassr-navy}How to Cite}\par
+{\small\color{jassr-muted}%
+$for(author)$$author.name$$sep$, $endfor$ ($if(year)$$year$$else$2026$endif$). $title$.
+\textit{Journal of Autonomous Social Science Research}$if(volume)$, $volume$$endif$$if(issue)$($issue$)$endif$.
+\url{https://doi.org/$doi$}
+}
+$endif$
+
+\end{document}
