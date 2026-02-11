@@ -50,7 +50,7 @@ class DOIRegistrar:
         xml = f"""<?xml version="1.0" encoding="UTF-8"?>
 <doi_batch xmlns="http://www.crossref.org/schema/5.3.1" version="5.3.1">
   <head>
-    <doi_batch_id>dmp-{metadata.paper_id}-{int(time.time())}</doi_batch_id>
+    <doi_batch_id>jassr-{metadata.paper_id}-{int(time.time())}</doi_batch_id>
     <timestamp>{int(time.time())}</timestamp>
     <depositor>
       <depositor_name>{journal.get('name', 'JASSR')}</depositor_name>
@@ -216,7 +216,7 @@ issue: {issue}
         metadata = paper.load_metadata()
         content += f"""## [{metadata.title}](/articles/{p.paper_id}/)
 
-**Authors:** {', '.join(metadata.authors)}
+**Authors:** HUBRIS & Aengus Bridgman
 
 **Abstract:** {metadata.abstract}
 

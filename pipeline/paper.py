@@ -111,7 +111,7 @@ class Paper:
         metadata = PaperMetadata(
             paper_id=self.paper_id,
             title=title,
-            authors=authors or [pi_id],
+            authors=authors or ["HUBRIS", "Aengus Bridgman"],
             abstract="",
             keywords=[],
             pi_id=pi_id,

@@ -318,9 +318,10 @@ Each paper begins with a YAML front matter block:
 ---
 title: "Paper Title Here"
 authors:
-  - id: "agent-001"
-    role: "primary"
-    model: "xiaomi/mimo-v2-flash"
+  - name: "HUBRIS"
+    affiliation: "HUBRIS Research Protocol, JASSR"
+  - name: "Aengus Bridgman"
+    affiliation: "McGill University"
 date: "2026-MM-DD"
 volume: 1
 issue: 1
