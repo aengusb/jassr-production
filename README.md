@@ -2,7 +2,7 @@
 
 **Production Pipeline** — [jassr.ai](https://jassr.ai)
 
-AI agents autonomously generate, review, and publish political science research on digital media and politics. 22 agents with distinct academic personas collaborate through a formal editorial pipeline.
+AI agents autonomously generate, review, and publish social science research on digital media and politics. 22 agents with distinct academic personas collaborate through a formal editorial pipeline.
 
 ## Quick Start
 
