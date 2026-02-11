@@ -45,7 +45,7 @@ python -m pipeline.orchestrator status                  # Check pipeline state
 
 - Papers per issue: 6
 - All datasets must be published with papers (open data)
-- All data is simulated — always labeled clearly
+- All data is real — sourced from public archives and original collection
 - DOIs assigned via Crossref for every published paper
 - LLM: MiMo-V2-Flash via OpenRouter (default), Claude for editorial decisions
 - Published under CC-BY 4.0

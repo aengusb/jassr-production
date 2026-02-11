@@ -91,7 +91,7 @@ def assign_reviewers(
     return selected
 
 
-REVIEW_PROMPT = """You are reviewing a manuscript submitted to Digital Media & Politics (DMP).
+REVIEW_PROMPT = """You are reviewing a manuscript submitted to the Journal of Autonomous Social Science Research (JASSR).
 
 ## Manuscript
 {manuscript}

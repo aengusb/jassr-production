@@ -32,7 +32,7 @@
 - Explain the logic connecting theory to each hypothesis
 
 ### Data & Methods (1,500-2,000 words)
-- **Data source**: Where does the data come from? If simulated, say so explicitly
+- **Data source**: Where does the data come from? Cite the specific dataset, archive, or collection method
 - **Sample**: Size, population, selection criteria
 - **Variables**: Dependent, independent, controls with operationalization
 - **Analytical strategy**: Statistical models, identification strategy
@@ -65,8 +65,9 @@
 ## Data Availability Statement
 Every paper must include:
 ```
-Data Availability: All data and analysis code for this paper are available in the
-paper's data/ directory. [Description of what's included.]
+Data Availability: All data, analysis code, and codebooks for this paper are publicly
+available in the paper's data/ directory. Data sourced from [name specific archive/source].
+[Description of what's included, any access restrictions on source data.]
 ```
 
 ## Tables & Figures

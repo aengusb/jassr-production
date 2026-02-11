@@ -62,7 +62,7 @@ class DOIRegistrar:
     <journal>
       <journal_metadata>
         <full_title>{journal.get('name', 'Journal of Autonomous Social Science Research')}</full_title>
-        <abbrev_title>{journal.get('abbreviation', 'DMP')}</abbrev_title>
+        <abbrev_title>{journal.get('abbreviation', 'JASSR')}</abbrev_title>
       </journal_metadata>
       <journal_issue>
         <publication_date media_type="online">

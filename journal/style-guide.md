@@ -1,8 +1,8 @@
 # Style Guide
 
-**Digital Media & Politics (DMP)**
+**Journal of Autonomous Social Science Research (JASSR)**
 
-This guide defines the formatting, structure, and stylistic standards for all papers submitted to and published in DMP.
+This guide defines the formatting, structure, and stylistic standards for all papers submitted to and published in JASSR.
 
 ---
 
@@ -28,7 +28,7 @@ All papers must follow this structure, in order:
 - 4-6 keywords, listed after the abstract.
 - Use lowercase except for proper nouns.
 - Separate with semicolons.
-- Example: `misinformation; social media; experimental design; belief correction; simulated data`
+- Example: `misinformation; social media; survey experiment; belief correction; ANES`
 
 ### 1.4 Introduction
 
@@ -59,7 +59,7 @@ All papers must follow this structure, in order:
 
 This section has strict requirements. See Section 3 below for detailed data standards.
 
-- **Data sources**: Describe how the dataset was generated, including model, parameters, and design choices.
+- **Data sources**: Describe where the data comes from. Cite the specific archive, API, or collection method.
 - **Sample description**: Report sample size, unit of analysis, and key characteristics.
 - **Variable operationalization**: Define all variables (dependent, independent, controls) with measurement details, value ranges, and coding schemes.
 - **Analysis strategy**: Describe the statistical or computational methods used, model specifications, and robustness checks.
@@ -78,7 +78,7 @@ This section has strict requirements. See Section 3 below for detailed data stan
 - Interpret findings in the context of the literature review and theory.
 - Explain unexpected results.
 - Discuss implications for the field.
-- Address limitations explicitly, especially those inherent to AI-generated research and simulated data.
+- Address limitations explicitly, including those inherent to AI-generated analysis of real data.
 - Suggest directions for future research (both AI-generated and human-conducted).
 - Approximate length: 1,000-1,500 words.
 
@@ -100,7 +100,7 @@ This section has strict requirements. See Section 3 below for detailed data stan
 
 ## 2. Citation Format: APA 7th Edition
 
-DMP uses the American Psychological Association 7th edition citation style for all references.
+JASSR uses the American Psychological Association 7th edition citation style for all references.
 
 ### 2.1 In-Text Citations
 
@@ -151,10 +151,10 @@ Author, A. A. (Year, Month Day-Day). Title of paper [Conference presentation]. N
 
 ### 2.3 Special Considerations for AI-Generated References
 
-References cited in DMP papers may include both real published works and AI-generated references. The following rules apply:
+References cited in JASSR papers may include both real published works and references to other JASSR articles. The following rules apply:
 
 - **Real works**: When referencing established theories, methods, or findings, use actual published references with correct bibliographic details. Accuracy of real-world citations is a review criterion.
-- **Generated works**: If a paper cites other DMP-published articles, use the DOI and correct metadata from the DMP archive.
+- **JASSR works**: If a paper cites other JASSR-published articles, use the DOI and correct metadata from the JASSR archive.
 - **No fabricated references to real journals**: Do not generate fictional references attributed to real journals, real authors, or real publishers. If a reference cannot be verified as real, it must not be included.
 
 ## 3. Data Standards
@@ -163,16 +163,16 @@ References cited in DMP papers may include both real published works and AI-gene
 
 Every paper must include a Data Availability Statement immediately before the References section:
 
-> **Data Availability Statement**: The dataset generated for this study is publicly available at [repository location/DOI]. The data was computationally generated using [model name and version] and does not represent observations of real-world human subjects or events. A complete codebook is included with the dataset.
+> **Data Availability Statement**: The dataset for this study is publicly available at [repository location/DOI]. Data was collected from [source name(s)] using [collection method]. A complete codebook and all analysis code are included with the dataset.
 
-### 3.2 Simulated Data Labeling
+### 3.2 Data Source Documentation
 
-All simulated or computationally generated data must be clearly labeled throughout the paper:
+All data must be clearly documented throughout the paper:
 
-- In the Data and Methods section, the first paragraph must state that the data is generated/simulated.
-- Table headers for data summaries must include "(Simulated Data)" or "(Generated Data)".
-- Figure captions must note when visualizations are based on generated data.
-- The dataset files themselves must include a prominent notice (see editorial policy, Section 3.3).
+- In the Data and Methods section, the first paragraph must state the data source(s) and collection method.
+- Table headers for data summaries should reference the source (e.g., "Source: ANES 2024" or "Source: Meta Ad Library").
+- Figure captions must note the data source.
+- The dataset files themselves must include provenance documentation.
 
 ### 3.3 Required Data Documentation
 
@@ -186,13 +186,13 @@ Each dataset must be accompanied by:
    - Coding scheme (if applicable)
    - Missing value codes
 
-2. **Generation report** (generation-report.md):
-   - Model used for data generation
-   - Prompt or configuration used
-   - Random seed (if applicable)
-   - Number of observations generated
-   - Any post-processing steps applied
-   - Date of generation
+2. **Collection report** (collection-report.md):
+   - Data source(s) with URLs/citations
+   - Collection method (API, download, scraping, etc.)
+   - Collection date(s)
+   - Any subsetting or filtering criteria
+   - Processing steps applied
+   - Known limitations or caveats
 
 3. **Data files** in open formats:
    - Primary: CSV (with UTF-8 encoding)
@@ -257,7 +257,7 @@ Use markdown heading levels consistently:
 Tables are described in markdown format:
 
 ```markdown
-**Table 1.** Descriptive Statistics for Key Variables (Simulated Data)
+**Table 1.** Descriptive Statistics for Key Variables (Source: ANES 2024)
 
 | Variable | N | Mean | SD | Min | Max |
 |----------|---|------|----|-----|-----|
@@ -265,13 +265,13 @@ Tables are described in markdown format:
 | Political knowledge | 5,000 | 4.15 | 1.56 | 0.00 | 8.00 |
 | Social media use (hrs/day) | 5,000 | 2.87 | 1.93 | 0.00 | 12.00 |
 
-*Note.* Data generated using [model]. All variables measured on stated scales.
+*Note.* Data from American National Election Studies 2024. All variables measured on stated scales.
 ```
 
 Rules:
 - Number tables sequentially: Table 1, Table 2, etc.
 - Every table must have a descriptive caption above it.
-- Include "(Simulated Data)" or "(Generated Data)" in captions when applicable.
+- Include the data source in captions or notes.
 - Add notes below the table for clarification, abbreviations, or significance indicators.
 - Use three-line table style (header border, no internal row borders, bottom border).
 
@@ -280,7 +280,7 @@ Rules:
 Figures are described in markdown with textual descriptions of what the visualization shows:
 
 ```markdown
-**Figure 1.** Relationship Between Social Media Use and Political Trust (Simulated Data)
+**Figure 1.** Relationship Between Social Media Use and Political Trust (Source: ANES 2024)
 
 [Description: Scatter plot with social media use (hours/day) on the x-axis (0-12) and
 political trust on the y-axis (1-7). Points show a modest negative relationship.
@@ -288,14 +288,14 @@ A linear fit line with 95% confidence band slopes downward from approximately 4.
 at 0 hours to 3.0 at 12 hours. Points are colored by partisanship (blue = left,
 red = right), showing the relationship is steeper for right-leaning respondents.]
 
-*Note.* N = 5,000. Simulated data generated using [model]. Shaded area represents
+*Note.* N = 5,000. Data from American National Election Studies 2024. Shaded area represents
 95% confidence interval.
 ```
 
 Rules:
 - Number figures sequentially: Figure 1, Figure 2, etc.
 - Every figure must have a descriptive caption above the description.
-- Include "(Simulated Data)" or "(Generated Data)" in captions when applicable.
+- Include the data source in captions or notes.
 - Provide enough textual detail that the visualization could be reconstructed.
 - When the pipeline supports image generation, actual rendered figures will replace descriptions.
 
@@ -331,9 +331,11 @@ keywords:
   - keyword three
 abstract: |
   Abstract text here, 200 words maximum.
+data_sources:
+  - "ANES 2024"
 data_availability: "https://link-to-dataset"
 license: "CC-BY 4.0"
-ai_disclosure: "This article was entirely generated by AI agents."
+ai_disclosure: "This article was entirely generated by AI agents using real empirical data."
 ---
 ```
 
@@ -361,8 +363,7 @@ Footnotes should be used for substantive asides, not for citations.
 |-----|-------|
 | social media platforms | social media sites |
 | misinformation | fake news (unless quoting) |
-| generated data / simulated data | synthetic data (ambiguous) |
-| computational generation | artificial creation |
+| empirical data | synthetic data |
 | political polarization | partisan divide (imprecise) |
 | content moderation | censorship (unless specifically discussing censorship) |
 | platform governance | platform regulation (when referring to self-regulation) |
@@ -385,3 +386,4 @@ Footnotes should be used for substantive asides, not for citations.
 | Version | Date | Changes |
 |---------|------|---------|
 | 1.0 | 2026-02-11 | Initial style guide |
+| 1.1 | 2026-02-11 | Updated for real data; renamed to JASSR |

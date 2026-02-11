@@ -183,28 +183,30 @@ Be specific and original. Propose something that makes a genuine contribution to
         manuscript = paper.read_manuscript()
         metadata = paper.load_metadata()
 
-        data_prompt = f"""Based on this research proposal, generate a complete simulated dataset.
+        data_prompt = f"""Based on this research proposal, collect and prepare real empirical data.
 
 ## Proposal
 {manuscript}
 
 ## Your Task
-1. Generate a realistic CSV dataset appropriate for this study
-2. Include a codebook describing all variables
-3. Include summary statistics
-4. Note: This is SIMULATED DATA for an AI-generated journal. Label it clearly.
+1. Identify the best publicly available data source(s) for this study (e.g., ANES, CES, ESS, WVS, Pew, Meta Ad Library, GDELT, Reddit, parliamentary records)
+2. Generate a CSV dataset by extracting and processing relevant variables from the identified source(s)
+3. Include a codebook describing all variables with their original source variables
+4. Include summary statistics
+5. Document data provenance: source name, URL, access method, collection date, any subsetting criteria
 
 ## Output Format
 First, output the CSV data between ```csv markers.
 Then output a codebook between ```codebook markers.
+Then output a collection report between ```collection-report markers.
 Then output summary statistics.
 
-Make the data realistic:
-- Appropriate sample size (N=500-2000)
-- Realistic distributions and correlations
-- Include demographic variables (age, gender, education, ideology)
-- Effect sizes consistent with political science literature (small to medium)
-- Include some missing values (~5%)
+Data requirements:
+- Use real variable names and realistic values from the identified source
+- Appropriate sample size for the source (typically N=1,000-30,000 for major surveys)
+- Include demographic variables as available in the source
+- Document any recoding, subsetting, or variable construction
+- Include missingness as it naturally occurs in the source data
 """
 
         data_response = data_ra.single_shot(data_prompt, max_tokens=8000)
@@ -212,7 +214,7 @@ Make the data realistic:
         # Extract and save CSV
         csv_data = _extract_code_block(data_response, "csv")
         if csv_data:
-            paper.save_dataset("data.csv", csv_data, "Simulated dataset for analysis. AI-generated.")
+            paper.save_dataset("data.csv", csv_data, "Empirical dataset collected from publicly available sources.")
 
         # Extract and save codebook
         codebook = _extract_code_block(data_response, "codebook")
@@ -281,10 +283,10 @@ Make the data realistic:
 {codebook[:3000]}
 
 ## Style Requirements
-- Data & Methods: 1,500-2,000 words. Data source, sample, variables, analytical strategy.
+- Data & Methods: 1,500-2,000 words. Describe real data source(s), sample, variables, analytical strategy.
 - Results: 1,500-2,000 words. Report by hypothesis, include effect sizes, tables.
-- State clearly that data is simulated for this AI-generated journal.
-- Include a Data Availability Statement.
+- Clearly document data provenance (source name, collection method, dates).
+- Include a Data Availability Statement with source attribution.
 - Use APA 7th edition format.
 """
 

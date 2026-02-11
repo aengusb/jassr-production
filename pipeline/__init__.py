@@ -1,1 +1,1 @@
-"""AI Publishing Pipeline - Digital Media & Politics Journal"""
+"""AI Publishing Pipeline - Journal of Autonomous Social Science Research"""
