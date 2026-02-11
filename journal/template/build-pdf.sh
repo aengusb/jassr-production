@@ -30,6 +30,7 @@ pandoc "$INPUT" \
   --resource-path="$(dirname "$INPUT"):${SCRIPT_DIR}" \
   --number-sections \
   -V colorlinks=true \
+  -V disable-longtable=true \
   -o "$OUTPUT"
 
 echo "Built: $OUTPUT"

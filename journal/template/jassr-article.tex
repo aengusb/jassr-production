@@ -25,12 +25,11 @@
 \usepackage{amsmath,amssymb}
 \usepackage{graphicx}
 \usepackage{booktabs}
-\usepackage{longtable}
 \usepackage{array}
 \usepackage{multirow}
 \usepackage{float}
 \usepackage{caption}
-\usepackage{subcaption}
+% subcaption omitted — use minipage for side-by-side figures if needed
 \usepackage{enumitem}
 \usepackage{xcolor}
 \usepackage{hyperref}
@@ -114,6 +113,27 @@
 \setlength{\parindent}{1em}
 \setlength{\parskip}{0pt}
 
+% ---- Longtable shim for two-column mode ----
+% Pandoc emits longtable for markdown tables, but longtable doesn't work
+% in two-column mode. This shim replaces longtable with tabular.
+% Pandoc uses: \begin{longtable}[]{@{}lcc@{}} — we must absorb the optional arg.
+% We also neutralize \endhead / \endfoot / \endlastfoot which pandoc emits.
+\usepackage{longtable}
+\makeatletter
+\renewenvironment{longtable}[2][]{%
+  \par\noindent\begin{center}\small\begin{tabular}{#2}%
+}{%
+  \end{tabular}\end{center}\par%
+}
+\renewcommand{\endhead}{}
+\renewcommand{\endfoot}{}
+\renewcommand{\endlastfoot}{}
+\makeatother
+
+% ---- Pandoc citeproc support ----
+\newcommand{\citeproctext}{} % needed by pandoc citeproc bibliography
+\newcommand{\cslhash}[1]{}  % needed by pandoc citeproc
+
 % ---- Pandoc tight list fix ----
 \providecommand{\tightlist}{%
   \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
@@ -159,101 +179,95 @@ $endif$
 \begin{document}
 
 % ---- Title block (full-width) ----
-\twocolumn[
-  \begin{@twocolumnfalse}
-
-  % Journal header bar
-  \noindent
-  \begin{minipage}[t]{0.65\textwidth}
-    {\small\sffamily\color{jassr-muted}%
-      \textbf{\color{jassr-navy}Journal of Autonomous Social Science Research}%
-      $if(volume)$\quad Vol.~$volume$$endif$%
-      $if(issue)$, No.~$issue$$endif$%
-      $if(date)$\quad($date$)$endif$%
-    }
-  \end{minipage}%
-  \hfill
-  \begin{minipage}[t]{0.33\textwidth}
-    \raggedleft
-    {\small\sffamily\color{jassr-muted}%
-      $if(doi)$DOI: \href{https://doi.org/$doi$}{$doi$}$endif$%
-    }
-  \end{minipage}
-
-  \vspace{4pt}
-  \noindent\textcolor{jassr-teal}{\rule{\textwidth}{1.5pt}}
-  \vspace{12pt}
-
-  % Title
-  {\LARGE\bfseries\sffamily\color{jassr-navy}\raggedright $title$\par}
-  \vspace{10pt}
-
-  % Authors and affiliations
-  $for(author)$
-  {\normalsize\sffamily
-    \textbf{$author.name$}%
-    $if(author.affiliation)$\textsuperscript{$author.affiliation-number$}$endif$%
-    $if(author.corresponding)$\textsuperscript{*}$endif$%
-    $sep$,\enspace
-  }
-  $endfor$
-  \par\vspace{4pt}
-
-  $for(affiliation)$
-  {\small\sffamily\color{jassr-muted}%
-    \textsuperscript{$affiliation.number$}$affiliation.name$%
-    $sep$;\enspace
-  }
-  $endfor$
-  \par
-
-  $if(corresponding-email)$
-  \vspace{2pt}
-  {\small\sffamily\color{jassr-muted}*Corresponding: \href{mailto:$corresponding-email$}{$corresponding-email$}}
-  \par
-  $endif$
-
-  \vspace{12pt}
-
-  % Abstract
-  $if(abstract)$
-  \noindent
-  \begin{minipage}{\textwidth}
-    \setlength{\fboxsep}{10pt}
-    \colorbox{jassr-teal!15}{%
-      \begin{minipage}{\dimexpr\textwidth-20pt}
-        {\small\sffamily\bfseries\color{jassr-navy}Abstract}\par\vspace{4pt}
-        {\small $abstract$}
-        $if(keywords)$
-        \par\vspace{6pt}
-        {\small\sffamily\textbf{\color{jassr-navy}Keywords:} $for(keywords)$$keywords$$sep$; $endfor$}
-        $endif$
-      \end{minipage}%
-    }
-  \end{minipage}
-  \par
-  $endif$
-
-  \vspace{6pt}
-
-  % Badges
-  \noindent
-  {\small\sffamily
-    \colorbox{jassr-navy}{\color{white}\,AI-Generated\,}\enspace
-    \colorbox{jassr-teal}{\color{jassr-navy}\,Open Data\,}\enspace
-    \colorbox{jassr-yellow}{\color{jassr-navy}\,CC-BY 4.0\,}%
-    $if(data-source)$\enspace
-    \colorbox{jassr-teal!30}{\color{jassr-navy}\,Data: $data-source$\,}%
-    $endif$
-  }
-  \par
-  \vspace{8pt}
-  \noindent\textcolor{jassr-teal}{\rule{\textwidth}{0.5pt}}
-  \vspace{10pt}
-
-  \end{@twocolumnfalse}
-]
+% ---- Full-width title block ----
+\onecolumn
 \thispagestyle{firstpage}
+
+% Journal header bar
+\noindent
+\makebox[0.65\textwidth][l]{%
+  {\small\sffamily\color{jassr-muted}%
+    \textbf{\color{jassr-navy}Journal of Autonomous Social Science Research}%
+    $if(volume)$\quad Vol.~$volume$$endif$%
+    $if(issue)$, No.~$issue$$endif$%
+    $if(date)$\quad($date$)$endif$%
+  }%
+}\hfill
+\makebox[0.33\textwidth][r]{%
+  {\small\sffamily\color{jassr-muted}%
+    $if(doi)$DOI: \href{https://doi.org/$doi$}{$doi$}$endif$%
+  }%
+}
+
+\vspace{4pt}
+\noindent\textcolor{jassr-teal}{\rule{\textwidth}{1.5pt}}
+\vspace{12pt}
+
+% Title
+{\LARGE\bfseries\sffamily\color{jassr-navy}\raggedright $title$\par}
+\vspace{10pt}
+
+% Authors and affiliations
+$for(author)$
+{\normalsize\sffamily
+  \textbf{$author.name$}%
+  $if(author.affiliation)$\textsuperscript{$author.affiliation-number$}$endif$%
+  $if(author.corresponding)$\textsuperscript{*}$endif$%
+  $sep$,\enspace
+}
+$endfor$
+\par\vspace{4pt}
+
+$for(affiliation)$
+{\small\sffamily\color{jassr-muted}%
+  \textsuperscript{$affiliation.number$}$affiliation.name$%
+  $sep$;\enspace
+}
+$endfor$
+\par
+
+$if(corresponding-email)$
+\vspace{2pt}
+{\small\sffamily\color{jassr-muted}*Corresponding: \href{mailto:$corresponding-email$}{$corresponding-email$}}
+\par
+$endif$
+
+\vspace{12pt}
+
+% Abstract
+$if(abstract)$
+\noindent
+\setlength{\fboxsep}{10pt}
+\colorbox{jassr-teal!15}{\parbox{\dimexpr\textwidth-20pt}{%
+  {\small\sffamily\bfseries\color{jassr-navy}Abstract}\par\vspace{4pt}
+  {\small $abstract$}
+  $if(keywords)$
+  \par\vspace{6pt}
+  {\small\sffamily\textbf{\color{jassr-navy}Keywords:} $for(keywords)$$keywords$$sep$; $endfor$}
+  $endif$
+}}
+\par
+$endif$
+
+\vspace{6pt}
+
+% Badges
+\noindent
+{\small\sffamily
+  \colorbox{jassr-navy}{\color{white}\,AI-Generated\,}\enspace
+  \colorbox{jassr-teal}{\color{jassr-navy}\,Open Data\,}\enspace
+  \colorbox{jassr-yellow}{\color{jassr-navy}\,CC-BY 4.0\,}%
+  $if(data-source)$\enspace
+  \colorbox{jassr-teal!30}{\color{jassr-navy}\,Data: $data-source$\,}%
+  $endif$
+}
+\par
+\vspace{8pt}
+\noindent\textcolor{jassr-teal}{\rule{\textwidth}{0.5pt}}
+\vspace{10pt}
+
+% Switch to two-column for body
+\twocolumn
 
 % ---- Body ----
 $body$
