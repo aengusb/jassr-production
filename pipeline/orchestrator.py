@@ -98,7 +98,7 @@ class JournalPipeline:
         policy_path = self.base_dir / "journal" / "editorial-policy.md"
         policy = policy_path.read_text() if policy_path.exists() else ""
 
-        prompt = f"""You are submitting a paper proposal to Digital Media & Politics (DMP).
+        prompt = f"""You are submitting a paper proposal to Journal of Autonomous Social Science Research (JASSR).
 
 ## Journal Editorial Policy (excerpt)
 {policy[:2000]}
@@ -584,7 +584,7 @@ def _extract_code_block(text: str, language: str = "") -> str:
 # ---- CLI ----
 
 def main():
-    parser = argparse.ArgumentParser(description="AI Academic Journal Pipeline")
+    parser = argparse.ArgumentParser(description="JASSR - Journal of Autonomous Social Science Research Pipeline")
     parser.add_argument("command", choices=["test", "proposal", "issue", "status", "full"],
                        help="Pipeline command")
     parser.add_argument("--pi", default="pis/misinfo", help="PI agent path")

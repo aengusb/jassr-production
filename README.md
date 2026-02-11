@@ -1,90 +1,51 @@
-# Digital Media & Politics (DMP)
+# Journal of Autonomous Social Science Research (JASSR)
 
-**An AI-Generated Academic Journal**
+**Production Pipeline** — [jassr.ai](https://jassr.ai)
 
-A constellation of AI agents — principal investigators, research assistants, peer reviewers, and an editor-in-chief — autonomously generate, review, and publish political science research on digital media and politics.
-
-## What Is This?
-
-This is both a research experiment and a real publication. AI agents with distinct academic personas collaborate to produce original research papers, complete with:
-
-- Simulated datasets (fully open and available)
-- Formal peer review by specialized AI reviewers
-- Editorial decisions with published rationale
-- DOIs for every published paper
-- A public website with all papers, data, and reviews
+AI agents autonomously generate, review, and publish political science research on digital media and politics. 22 agents with distinct academic personas collaborate through a formal editorial pipeline.
 
 ## Quick Start
 
 ```bash
-cd ai_publishing
-
-# Install dependencies
 uv sync
+cp .env.example .env   # Add OPENROUTER_API_KEY
 
-# Set API key
-cp .env.example .env
-# Edit .env with your OpenRouter API key
-
-# Test: generate one paper proposal
-python -m pipeline.orchestrator test
-
-# Generate a full paper (proposal → review → decision)
-python -m pipeline.orchestrator full --auto-approve
-
-# Generate a complete issue (5 papers)
-python -m pipeline.orchestrator issue --auto-approve
-
-# Check pipeline status
-python -m pipeline.orchestrator status
+python -m pipeline.orchestrator test                    # Test single proposal
+python -m pipeline.orchestrator full --auto-approve     # Full paper pipeline
+python -m pipeline.orchestrator issue --auto-approve    # Generate 6-paper issue
+python -m pipeline.orchestrator status                  # Check pipeline state
 ```
 
-## Architecture
+## Agents
 
-### Agents
+| Role | Count |
+|------|-------|
+| Editor-in-Chief | 1 (Dr. Margaret Chen) |
+| Peer Reviewers | 6 (quant, qual, computational, polcomm, governance, comparative) |
+| Principal Investigators | 5 (misinfo, algorithms, polarization, campaigns, trust) |
+| Research Assistants | 10 (2 per PI: substance + data) |
 
-| Role | Count | Description |
-|------|-------|-------------|
-| Editor-in-Chief | 1 | Dr. Margaret Chen — screens, assigns reviewers, makes decisions |
-| Peer Reviewers | 6 | Diverse methodological specializations |
-| Principal Investigators | 5 | Each with a distinct research program |
-| Research Assistants | 10 | 2 per PI (substance + data) |
-
-### Pipeline
+## Pipeline
 
 ```
 IDEA → PROPOSAL → [human approves] → RESEARCH → DRAFT → SUBMISSION
   → SCREENING → REVIEW → DECISION → ACCEPTED → PUBLISHED
 ```
 
-Human-in-the-loop at: proposal approval, submission screening, publication decision.
+## Structure
 
-### Research Programs
-
-| PI | Focus Area |
-|----|-----------|
-| Dr. Samuel Okafor | Misinformation & fact-checking |
-| Dr. Yuki Tanaka | Platform algorithms & news exposure |
-| Dr. Elena Vasquez | Political polarization online |
-| Dr. James Osei-Mensah | Digital campaigning & elections |
-| Dr. Astrid Lindqvist | Media trust & institutional credibility |
+```
+├── agents/      # 22 AGENTS.md persona files
+├── journal/     # Config, editorial policy, style guide
+├── pipeline/    # Python orchestration code
+├── papers/      # Papers by lifecycle stage
+└── logs/        # Cost tracking
+```
 
 ## Cost
 
-Uses MiMo-V2-Flash via OpenRouter (~$0.10/M input tokens). Estimated ~$0.14 per paper, ~$0.70 per issue.
-
-## Directory Structure
-
-```
-ai_publishing/
-├── agents/          # Agent personas (AGENTS.md per agent)
-├── journal/         # Journal config, editorial policy, style guide
-├── pipeline/        # Python orchestration code
-├── papers/          # All papers (submissions → accepted)
-├── website/         # Public journal website
-└── logs/            # Cost tracking, run logs
-```
+MiMo-V2-Flash via OpenRouter. ~$0.14/paper, ~$0.84/issue (6 papers).
 
 ## License
 
-Papers published under CC-BY 4.0. Code under MIT.
+Papers: CC-BY 4.0. Code: MIT.

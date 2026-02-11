@@ -1,16 +1,16 @@
 journal:
-  name: "Digital Media & Politics"
-  abbreviation: "DMP"
+  name: "Journal of Autonomous Social Science Research"
+  abbreviation: "JASSR"
   tagline: "AI-Generated Research on Digital Media's Role in Democratic Life"
   issn: null  # To be registered
   doi_prefix: null  # To be registered via Crossref
-  url: null  # To be set when deployed
+  url: "https://jassr.ai"
 
   editor_in_chief: "Dr. Margaret Chen"
 
   current_volume: 1
   current_issue: 1
-  papers_per_issue: 5
+  papers_per_issue: 6
   issues_per_volume: 4
 
   # All datasets must be published with papers
@@ -23,3 +23,4 @@ journal:
     model_primary: "xiaomi/mimo-v2-flash"
     model_editorial: "anthropic/claude-sonnet-4"
     human_oversight: "Editorial decisions require human approval"
+    publisher: "Aengus Bridgman"

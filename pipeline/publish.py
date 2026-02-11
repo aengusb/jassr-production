@@ -26,8 +26,8 @@ class DOIRegistrar:
         """Generate a DOI string for a paper."""
         if not self.prefix:
             # Use a placeholder DOI format until Crossref is set up
-            return f"10.XXXXX/dmp.{paper_id}"
-        return f"{self.prefix}/dmp.{paper_id}"
+            return f"10.XXXXX/jassr.{paper_id}"
+        return f"{self.prefix}/jassr.{paper_id}"
 
     def build_crossref_xml(self, metadata: PaperMetadata, journal_config: dict) -> str:
         """Build Crossref deposit XML for a paper."""
@@ -53,15 +53,15 @@ class DOIRegistrar:
     <doi_batch_id>dmp-{metadata.paper_id}-{int(time.time())}</doi_batch_id>
     <timestamp>{int(time.time())}</timestamp>
     <depositor>
-      <depositor_name>{journal.get('name', 'DMP')}</depositor_name>
-      <email_address>journal@dmp-journal.org</email_address>
+      <depositor_name>{journal.get('name', 'JASSR')}</depositor_name>
+      <email_address>journal@jassr.ai</email_address>
     </depositor>
-    <registrant>{journal.get('name', 'Digital Media and Politics')}</registrant>
+    <registrant>{journal.get('name', 'Journal of Autonomous Social Science Research')}</registrant>
   </head>
   <body>
     <journal>
       <journal_metadata>
-        <full_title>{journal.get('name', 'Digital Media and Politics')}</full_title>
+        <full_title>{journal.get('name', 'Journal of Autonomous Social Science Research')}</full_title>
         <abbrev_title>{journal.get('abbreviation', 'DMP')}</abbrev_title>
       </journal_metadata>
       <journal_issue>
@@ -80,7 +80,7 @@ class DOIRegistrar:
         </publication_date>
         <doi_data>
           <doi>{doi}</doi>
-          <resource>https://dmp-journal.org/articles/{metadata.paper_id}</resource>
+          <resource>https://jassr.ai/articles/{metadata.paper_id}</resource>
         </doi_data>
       </journal_article>
     </journal>
@@ -188,7 +188,7 @@ def _format_citation(metadata: PaperMetadata) -> str:
     year = metadata.created[:4]
     vol = metadata.volume or 1
     issue = metadata.issue or 1
-    return f'{authors} ({year}). {metadata.title}. *Digital Media & Politics*, {vol}({issue}). https://doi.org/{metadata.doi}'
+    return f'{authors} ({year}). {metadata.title}. *Journal of Autonomous Social Science Research*, {vol}({issue}). https://doi.org/{metadata.doi}'
 
 
 def generate_issue_page(
@@ -208,7 +208,7 @@ volume: {volume}
 issue: {issue}
 ---
 
-# Digital Media & Politics — Volume {volume}, Issue {issue}
+# Journal of Autonomous Social Science Research — Volume {volume}, Issue {issue}
 
 """
     for p in issue_papers:
